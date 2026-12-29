@@ -11,7 +11,7 @@ class TherapistTest < ActiveSupport::TestCase
     )
   end
 
-  test "is valid witl all its attributes" do
+  test "is valid with all its attributes" do
     assert @therapist.valid?
   end
 
