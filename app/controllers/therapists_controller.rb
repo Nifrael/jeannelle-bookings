@@ -1,7 +1,7 @@
 class TherapistsController < ApplicationController
-  before_action :set_therapist, only: [:show, :edit, :update]
   before_action :authenticate_therapist!
-  before_action :authorize_therapist, only: [:show, :edit, :update, :destroy]
+  before_action :set_therapist, only: [:show, :edit, :update]
+  before_action :authorize_therapist, only: [:show, :edit, :update]
 
   def index
     @therapists = Therapist.all
