@@ -8,6 +8,10 @@ class AvailabilityTest < ActiveSupport::TestCase
     @valid_availability = availabilities(:one)
   end
 
+  test 'is valid with all its attributes' do
+    assert @valid_availability.valid?
+  end
+
   test 'is invalid without a therapist' do
     @valid_availability.therapist = nil
     assert_not @valid_availability.save, "Saved the availability without a therapist"
@@ -16,7 +20,7 @@ class AvailabilityTest < ActiveSupport::TestCase
   test 'is invalid without a date' do
     @valid_availability.date = nil
     assert_not @valid_availability.valid?
-    assert_includes @valid_availability.errors[:date], "can't be blank"
+    assert @valid_availability.errors.added?(:date, :blank)
   end
 
   test 'is invalid without a start_time' do
