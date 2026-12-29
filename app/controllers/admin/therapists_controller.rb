@@ -3,6 +3,7 @@ module Admin
     before_action :authenticate_therapist!
     before_action :authorize_admin!
     before_action :set_therapist, only: [:edit, :update, :destroy]
+    before_action :authorize_therapist, only: [:edit, :update, :destroy]
 
   def new
     @therapist = Therapist.new
@@ -42,6 +43,10 @@ module Admin
 
   def set_therapist
     @therapist = Therapist.find(params[:id])
+  end
+
+  def authorize_therapist
+    authorize @therapist
   end
 
   def authorize_admin!
