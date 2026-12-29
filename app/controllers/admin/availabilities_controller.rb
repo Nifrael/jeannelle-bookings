@@ -1,5 +1,6 @@
 module Admin
   class AvailabilitiesController < ApplicationController
+    before_action :authenticate_therapist!
     before_action :authorize_admin!
     before_action :set_speciality, only: %i[new create edit update destroy]
     before_action :set_availability, only: %i[edit update destroy]
