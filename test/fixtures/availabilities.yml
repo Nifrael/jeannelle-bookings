@@ -6,6 +6,7 @@ one:
   end_time: 2024-10-07 19:45:20
   available: true
   therapist_id: 1
+  speciality: one
 
 two:
   date: 2024-10-07
@@ -13,6 +14,7 @@ two:
   end_time: 2024-10-07 19:55:20
   available: true
   therapist_id: 3
+  speciality: one
 
 three:
   date: 2024-10-07
@@ -20,6 +22,7 @@ three:
   end_time: 2024-10-07 21:35:20
   available: true
   therapist_id: 4
+  speciality: one
 
 four:
   date: 2024-10-07
@@ -27,6 +30,7 @@ four:
   end_time: 2024-10-07 10:55:20
   available: true
   therapist_id: 3
+  speciality: one
 
 five:
   date: 2024-10-07
@@ -34,6 +38,7 @@ five:
   end_time: 2024-10-07 23:35:20
   available: true
   therapist_id: 2
+  speciality: one
 
 six:
   date: 2024-10-07
@@ -41,3 +46,4 @@ six:
   end_time: 2024-10-07 09:55:20
   available: true
   therapist_id: 4
+  speciality: one
