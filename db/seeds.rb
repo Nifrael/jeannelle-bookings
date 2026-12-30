@@ -1,107 +1,69 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Données fictives pour travailler en local.
+# Le script peut être relancé : il n'efface rien et ne crée pas de doublon.
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Utilisation : SEED_PASSWORD="un-mot-de-passe" bin/rails db:seed
 
-Therapist.destroy_all
-Availability.destroy_all
+# Ces comptes sont faux : ils ne doivent jamais exister sur le vrai site.
+# On s'arrête sans erreur, car `db:prepare` lance ce fichier à la première mise en ligne.
+if Rails.env.production?
+  puts "Production : aucune donnée fictive créée."
+  return
+end
 
-admin = Therapist.create(
-  first_name: "Karine",
-  last_name: "Maraval",
-  role: "admin",
-  email: "test@gmail.com",
-  password: "testtest",
-)
+password = ENV["SEED_PASSWORD"]
+abort "Il manque la variable SEED_PASSWORD." if password.blank?
 
-puts "#{admin.first_name} est créé."
+# --- Comptes ---
 
-admin2 = Therapist.create(
-  first_name: "Julien",
-  last_name: "Marchand",
-  role: "admin",
-  email: "test3@gmail.com",
-  password: "testtest",
-)
+alice = Therapist.find_or_create_by!(email: "admin@example.com") do |therapist|
+  therapist.first_name = "Alice"
+  therapist.last_name = "Exemple"
+  therapist.role = "admin"
+  therapist.password = password
+end
 
-puts "#{admin2.first_name} est créé."
+camille = Therapist.find_or_create_by!(email: "therapeute@example.com") do |therapist|
+  therapist.first_name = "Camille"
+  therapist.last_name = "Exemple"
+  therapist.role = "therapist"
+  therapist.password = password
+end
 
-user = Therapist.create(
-  first_name: "Test",
-  last_name: "Test",
-  role: "therapist",
-  email: "test2@gmail.com",
-  password: "testtest",
-)
+# --- Spécialités ---
+# Le nombre de places est provisoire : à confirmer avec le centre (SPEC.md, section 11).
 
-puts "#{user.first_name} est créé."
+yin_yoga = Speciality.find_or_create_by!(name: "Yin yoga") do |speciality|
+  speciality.default_max_attendance = 8
+end
 
-user2 = Therapist.create(
-  first_name: "Test",
-  last_name: "Test",
-  role: "therapist",
-  email: "test4@gmail.com",
-  password: "testtest",
-)
+stretch_yoga = Speciality.find_or_create_by!(name: "Stretch yoga") do |speciality|
+  speciality.default_max_attendance = 8
+end
 
-puts "#{user2.first_name} est créé."
+core_yoga = Speciality.find_or_create_by!(name: "Core yoga") do |speciality|
+  speciality.default_max_attendance = 8
+end
 
+# --- Créneaux ---
 
-rdv1 = Availability.create(
-  date: Date.today,
-  start_time: "10:00",
-  end_time: "12:00",
-  therapist: admin,
-)
+tomorrow = Date.current + 1
 
-puts "Rendez-vous #{rdv1.date} créé."
+Availability.find_or_create_by!(therapist: alice, date: tomorrow, start_time: "10:00") do |availability|
+  availability.end_time = "11:00"
+  availability.speciality = yin_yoga
+  availability.max_attendance = yin_yoga.default_max_attendance
+end
 
-rdv2 = Availability.create(
-  date: Date.today,
-  start_time: "14:00",
-  end_time: "16:00",
-  therapist: admin,
-)
+Availability.find_or_create_by!(therapist: camille, date: tomorrow, start_time: "14:00") do |availability|
+  availability.end_time = "15:00"
+  availability.speciality = stretch_yoga
+  availability.max_attendance = stretch_yoga.default_max_attendance
+end
 
-puts "Rendez-vous créé."
+Availability.find_or_create_by!(therapist: camille, date: tomorrow, start_time: "16:00") do |availability|
+  availability.end_time = "17:00"
+  availability.speciality = core_yoga
+  availability.max_attendance = core_yoga.default_max_attendance
+end
 
-rdv3 = Availability.create(
-  date: Date.today,
-  start_time: "10:00",
-  end_time: "12:00",
-  therapist: user,
-)
-
-puts "Rendez-vous créé."
-
-rdv4 = Availability.create(
-  date: Date.today,
-  start_time: "10:00",
-  end_time: "12:00",
-  therapist: admin2,
-)
-
-puts "Rendez-vous créé."
-
-rdv5 = Availability.create(
-  date: Date.today,
-  start_time: "10:00",
-  end_time: "12:00",
-  therapist: user2,
-)
-
-puts "Rendez-vous créé."
-
-rdv6 = Availability.create(
-  date: Date.today,
-  start_time: "15:00",
-  end_time: "17:00",
-  therapist: user2,
-)
-
-puts "Rendez-vous créé."
+puts "Dans la base : #{Therapist.count} comptes, #{Speciality.count} spécialités, #{Availability.count} créneaux."
