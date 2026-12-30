@@ -27,6 +27,11 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 gem "devise", "~> 5.0"
+
+# Traductions françaises : messages de Devise, puis erreurs et dates de Rails
+gem "devise-i18n"
+gem "rails-i18n"
+
 gem "pundit"
 
 gem 'htmlbeautifier'

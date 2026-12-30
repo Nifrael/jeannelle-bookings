@@ -10,6 +10,12 @@
   </head>
   <body>
     <%= render 'layouts/navbar' %>
+    <% if alert.present? %>
+      <p role="alert"><%= alert %></p>
+    <% end %>
+    <% if notice.present? %>
+      <p role="status"><%= notice %></p>
+    <% end %>
     <%= yield %>
   </body>
 </html>

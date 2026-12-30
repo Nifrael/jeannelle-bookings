@@ -34,6 +34,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
       therapist: { email: @therapist.email, password: "wrong-password" }
     }
     assert_response 422
+    assert_select "[role=alert]", text: "Email ou mot de passe incorrect."
 
     get therapists_dashboard_dashboard_index_url
     assert_redirected_to new_therapist_session_url
