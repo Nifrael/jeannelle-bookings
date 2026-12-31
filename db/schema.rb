@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_01_05_094122) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_184322) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -35,6 +35,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_01_05_094122) do
     t.integer "current_attendance"
     t.integer "max_attendance"
     t.bigint "speciality_id"
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.datetime "cancelled_at"
     t.index ["speciality_id"], name: "index_availabilities_on_speciality_id"
     t.index ["therapist_id"], name: "index_availabilities_on_therapist_id"
   end
