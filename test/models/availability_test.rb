@@ -47,4 +47,12 @@ class AvailabilityTest < ActiveSupport::TestCase
     assert_not @valid_availability.valid?
     # assert_includes @valid_availability.errors[:end_time], "doit être après l'heure de début"
   end
+
+  test "is invalid if ends_at is equal to starts_at" do
+    time = Time.current
+    @valid_availability.starts_at = time
+    @valid_availability.ends_at = time
+    assert_not @valid_availability.valid?
+    assert_includes @valid_availability.errors[:ends_at], "doit être après l'heure de début du créneau."
+  end
 end
