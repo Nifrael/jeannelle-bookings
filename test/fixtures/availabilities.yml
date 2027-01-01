@@ -8,6 +8,7 @@ one:
   ends_at: 2024-10-07 19:45:20
   therapist_id: 1
   speciality: one
+  max_attendance: 8
 
 two:
   date: 2024-10-07
@@ -17,6 +18,7 @@ two:
   ends_at: 2024-10-07 19:55:20
   therapist_id: 3
   speciality: one
+  max_attendance: 8
 
 three:
   date: 2024-10-07
@@ -26,6 +28,7 @@ three:
   ends_at: 2024-10-07 21:35:20
   therapist_id: 4
   speciality: one
+  max_attendance: 8
 
 four:
   date: 2024-10-07
@@ -35,6 +38,7 @@ four:
   ends_at: 2024-10-07 10:55:20
   therapist_id: 3
   speciality: one
+  max_attendance: 8
 
 five:
   date: 2024-10-07
@@ -44,6 +48,7 @@ five:
   ends_at: 2024-10-07 23:35:20
   therapist_id: 2
   speciality: one
+  max_attendance: 8
 
 six:
   date: 2024-10-07
@@ -53,3 +58,4 @@ six:
   ends_at: 2024-10-07 09:55:20
   therapist_id: 4
   speciality: one
+  max_attendance: 8

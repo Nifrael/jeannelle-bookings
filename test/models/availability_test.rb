@@ -49,4 +49,39 @@ class AvailabilityTest < ActiveSupport::TestCase
     assert_not @valid_availability.valid?
     assert @valid_availability.errors.added?(:ends_at, :blank)
   end
+
+  test "is invalid without a max_attendance" do
+    @valid_availability.max_attendance = nil
+    assert_not @valid_availability.valid?
+    assert @valid_availability.errors.added?(:max_attendance, :blank)
+  end
+
+  test "is invalid with zero places" do
+    @valid_availability.max_attendance = 0
+    assert_not @valid_availability.valid?
+    assert @valid_availability.errors.of_kind?(:max_attendance, :greater_than)
+  end
+
+  test "copies the number of places from its speciality" do
+    availability = Availability.create!(
+      therapist: therapists(:therapist),
+      speciality: specialities(:one),
+      starts_at: Time.zone.local(2027, 3, 15, 10, 0),
+      ends_at: Time.zone.local(2027, 3, 15, 11, 0)
+    )
+
+    assert_equal specialities(:one).default_max_attendance, availability.max_attendance
+  end
+
+  test "keeps the number of places chosen by hand" do
+    availability = Availability.create!(
+      therapist: therapists(:therapist),
+      speciality: specialities(:one),
+      starts_at: Time.zone.local(2027, 3, 15, 10, 0),
+      ends_at: Time.zone.local(2027, 3, 15, 11, 0),
+      max_attendance: 5
+    )
+
+    assert_equal availability.max_attendance, 5
+  end
 end
