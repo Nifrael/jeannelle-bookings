@@ -2,9 +2,8 @@
 <h2>Disponibilités : </h2>
 <% @availabilities.each do |availability| %>
   <div>
-    <%= availability.date %>
-    <%= availability.start_time %>
-    <%= availability.end_time %>
+    <%= l(availability.starts_at.to_date, format: :long) %>
+    <%= "#{l(availability.starts_at, format: :hour_only)} - #{l(availability.ends_at, format: :hour_only)}" %>
     <%# if policy(availability).update? %>
     <%# link_to 'Mofidier le créneau', edit_therapist_availability_path(@therapist, availability) %>
     <%# end %>

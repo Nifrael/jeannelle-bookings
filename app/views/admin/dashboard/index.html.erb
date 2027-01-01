@@ -6,8 +6,8 @@ Bienvenue, <%= @therapist.first_name %>
       <%= speciality.name %>
       <% availabilities.each do |availability| %>
         <li>
-          <%= availability.date %>
-          <%= "#{l(availability.start_time, format: :hour_only)} - #{l(availability.end_time, format: :hour_only)}" %>
+          <%= l(availability.starts_at.to_date, format: :long) %>
+          <%= "#{l(availability.starts_at, format: :hour_only)} - #{l(availability.ends_at, format: :hour_only)}" %>
         </li>
         <%= link_to 'Modifier la disponibilité ', edit_admin_availability_path(availability) %>
       <% end %>

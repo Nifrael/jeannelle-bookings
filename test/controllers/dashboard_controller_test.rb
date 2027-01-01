@@ -33,4 +33,36 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     get admin_dashboard_index_url
     assert_response :success
   end
+
+  test "admin sees the hours of a course on the dashboard" do
+    sign_in therapists(:admin)
+    Availability.create!(
+      therapist: therapists(:admin),
+      speciality: specialities(:one),
+      starts_at: Time.zone.local(2027, 3, 15, 10, 0),
+      ends_at: Time.zone.local(2027, 3, 15, 11, 0)
+    )
+
+    get admin_dashboard_index_url
+
+    assert_response :success
+    assert_includes response.body, "10:00 - 11:00"
+    assert_includes response.body, "15 mars 2027"
+  end
+
+  test "therapist sees the hours of a course on her dashboard" do
+    sign_in therapists(:therapist)
+    Availability.create!(
+      therapist: therapists(:therapist),
+      speciality: specialities(:one),
+      starts_at: Time.zone.local(2027, 3, 15, 10, 0),
+      ends_at: Time.zone.local(2027, 3, 15, 11, 0)
+    )
+
+    get therapists_dashboard_dashboard_index_url
+
+    assert_response :success
+    assert_includes response.body, "10:00 - 11:00"
+    assert_includes response.body, "15 mars 2027"
+  end
 end
