@@ -5,7 +5,7 @@ class AvailabilitiesController < ApplicationController
   before_action :authorize_availability, only: [:edit, :update, :destroy]
 
   def index
-    @availabilities = @therapist.availabilities.where(available: true).includes(:therapist)
+    @availabilities = @therapist.availabilities.not_cancelled.includes(:therapist)
     authorize @availabilities
   end
 

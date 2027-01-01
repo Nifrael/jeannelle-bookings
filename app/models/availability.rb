@@ -2,17 +2,13 @@ class Availability < ApplicationRecord
   belongs_to :therapist
   belongs_to :speciality
 
-  validates :available, :starts_at, :ends_at, presence: true
+  validates :starts_at, :ends_at, presence: true
   validate :validate_time
   validate :ends_at_after_starts_at
 
-  before_validation :set_default_available
+  scope :not_cancelled, -> { where(cancelled_at: nil) }
 
   private
-
-  def set_default_available
-    self.available ||= true
-  end
 
   def validate_time
     return if start_time.blank? || end_time.blank?
