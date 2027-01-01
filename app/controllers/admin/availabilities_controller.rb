@@ -52,7 +52,7 @@ module Admin
     end
 
     def availabilities_params
-      params.require(:availability).permit(:date, :start_time, :end_time, :speciality_id)
+      params.require(:availability).permit(:starts_at, :ends_at, :speciality_id)
     end
 
     def authorize_admin!

@@ -2,7 +2,7 @@ class Availability < ApplicationRecord
   belongs_to :therapist
   belongs_to :speciality
 
-  validates :date, :start_time, :end_time, :available, presence: true
+  validates :available, :starts_at, :ends_at, presence: true
   validate :validate_time
   validate :ends_at_after_starts_at
 

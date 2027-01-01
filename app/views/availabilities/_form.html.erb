@@ -1,12 +1,9 @@
 <%= simple_form_for [@therapist, @availability] do |f| %>
   <div>
-    <%= f.input :date, label: "Date du créneau", as: :date %>
+    <%= f.input :starts_at, label: "Début du cours", as: :datetime, html5: true %>
   </div>
   <div>
-    <%= f.input :start_time, label: "Heure de début", as: :time %>
-  </div>
-  <div>
-    <%= f.input :end_time, label: "Heure de fin", as: :time %>
+    <%= f.input :ends_at, label: "Fin du cours", as: :datetime, html5: true %>
   </div>
   <div>
     <%= f.submit "Créer le créneau" %>

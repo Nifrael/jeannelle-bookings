@@ -17,24 +17,6 @@ class AvailabilityTest < ActiveSupport::TestCase
     assert_not @valid_availability.save, "Saved the availability without a therapist"
   end
 
-  test 'is invalid without a date' do
-    @valid_availability.date = nil
-    assert_not @valid_availability.valid?
-    assert @valid_availability.errors.added?(:date, :blank)
-  end
-
-  test 'is invalid without a start_time' do
-    @valid_availability.start_time = nil
-    assert_not @valid_availability.valid?
-    # assert_includes @valid_availability.errors[:start_time], "can't be blank"
-  end
-
-  test 'is invalid without an end_time' do
-    @valid_availability.end_time = nil
-    assert_not @valid_availability.valid?
-    # assert_includes @valid_availability.errors[:end_time], "can't be blank"
-  end
-
   test 'is invalid if end_time is before start_time' do
     @valid_availability.end_time = Time.zone.parse('09:00')
     assert_not @valid_availability.valid?
@@ -54,5 +36,17 @@ class AvailabilityTest < ActiveSupport::TestCase
     @valid_availability.ends_at = time
     assert_not @valid_availability.valid?
     assert_includes @valid_availability.errors[:ends_at], "doit être après l'heure de début du créneau."
+  end
+
+  test "is invalid without a starting date" do
+    @valid_availability.starts_at = nil
+    assert_not @valid_availability.valid?
+    assert @valid_availability.errors.added?(:starts_at, :blank)
+  end
+
+  test "is invalid without a ending date" do
+    @valid_availability.ends_at = nil
+    assert_not @valid_availability.valid?
+    assert @valid_availability.errors.added?(:ends_at, :blank)
   end
 end

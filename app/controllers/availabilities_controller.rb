@@ -51,7 +51,7 @@ class AvailabilitiesController < ApplicationController
   end
 
   def availabilities_params
-    params.require(:availability).permit(:date, :start_time, :end_time)
+    params.require(:availability).permit(:starts_at, :ends_at)
   end
 
   def authorize_availability
