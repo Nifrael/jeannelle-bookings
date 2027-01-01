@@ -46,22 +46,22 @@ end
 
 # --- Créneaux ---
 
-tomorrow = Date.current + 1
+tomorrow = Time.current.tomorrow
 
-Availability.find_or_create_by!(therapist: alice, date: tomorrow, start_time: "10:00") do |availability|
-  availability.end_time = "11:00"
+Availability.find_or_create_by!(therapist: alice, starts_at: tomorrow.change(hour: 10)) do |availability|
+  availability.ends_at = tomorrow.change(hour: 11)
   availability.speciality = yin_yoga
   availability.max_attendance = yin_yoga.default_max_attendance
 end
 
-Availability.find_or_create_by!(therapist: camille, date: tomorrow, start_time: "14:00") do |availability|
-  availability.end_time = "15:00"
+Availability.find_or_create_by!(therapist: camille, starts_at: tomorrow.change(hour: 14)) do |availability|
+  availability.ends_at = tomorrow.change(hour: 15)
   availability.speciality = stretch_yoga
   availability.max_attendance = stretch_yoga.default_max_attendance
 end
 
-Availability.find_or_create_by!(therapist: camille, date: tomorrow, start_time: "16:00") do |availability|
-  availability.end_time = "17:00"
+Availability.find_or_create_by!(therapist: camille, starts_at: tomorrow.change(hour: 16)) do |availability|
+  availability.ends_at = tomorrow.change(hour: 17)
   availability.speciality = core_yoga
   availability.max_attendance = core_yoga.default_max_attendance
 end
